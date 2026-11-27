@@ -15,13 +15,12 @@ import {
 } from './Icons';
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const cardRef = useRef<HTMLDivElement | null>(null);
   const orbARef = useRef<HTMLDivElement | null>(null);
   const orbBRef = useRef<HTMLDivElement | null>(null);
 
-  // Subtle mouse parallax (disabled for reduced motion / touch).
+  // Subtle mouse parallax on the aurora orbs (disabled for reduced motion / touch).
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -35,9 +34,6 @@ export default function Hero() {
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        if (cardRef.current) {
-          cardRef.current.style.transform = `translate3d(${x * 18}px, ${y * 18}px, 0)`;
-        }
         if (orbARef.current) {
           orbARef.current.style.transform = `translate3d(${x * 40}px, ${y * 40}px, 0)`;
         }
@@ -54,13 +50,16 @@ export default function Hero() {
     };
   }, []);
 
+  const scrollHint =
+    locale === 'vi' ? 'Cuộn để bắt đầu hành trình' : 'Scroll to begin the journey';
+
   return (
     <section
       ref={sectionRef}
       id="top"
       className="relative flex min-h-screen items-center overflow-hidden pt-16"
     >
-      {/* Animated aurora orbs */}
+      {/* Soft aurora glow behind the text */}
       <div
         ref={orbARef}
         className="pointer-events-none absolute -left-20 top-32 h-72 w-72 animate-drift rounded-full bg-accent/20 blur-[120px]"
@@ -69,7 +68,6 @@ export default function Hero() {
         ref={orbBRef}
         className="pointer-events-none absolute -right-10 bottom-20 h-72 w-72 animate-drift-2 rounded-full bg-cyan/10 blur-[120px]"
       />
-      <div className="pointer-events-none absolute left-1/2 top-10 h-60 w-60 -translate-x-1/2 animate-drift rounded-full bg-violet-500/10 blur-[130px]" />
 
       <div className="container-page relative grid items-center gap-12 py-20 lg:grid-cols-[1.4fr_1fr]">
         <div className="animate-fade-up">
@@ -83,7 +81,6 @@ export default function Hero() {
             </span>
           </h2>
 
-          {/* Typewriter specialties */}
           <p className="mt-3 font-mono text-sm text-muted sm:text-base">
             {t.ui.specialtiesPrefix}{' '}
             <TypeWriter
@@ -108,7 +105,7 @@ export default function Hero() {
               href={asset(shared.resume)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-6 py-3 font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-accent/50"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface/80 px-6 py-3 font-semibold text-ink backdrop-blur transition-all hover:-translate-y-0.5 hover:border-accent/50"
             >
               <DownloadIcon className="h-5 w-5" />
               {t.ui.downloadCV}
@@ -132,62 +129,19 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Code-card visual */}
-        <div className="animate-fade-up [animation-delay:150ms]">
-          <div
-            ref={cardRef}
-            className="card-base mx-auto max-w-sm animate-float p-1 shadow-2xl shadow-accent/5 transition-transform duration-200 ease-out"
-          >
-            <div className="rounded-[14px] bg-[#0b0b14] p-5 font-mono text-sm text-slate-300">
-              <div className="mb-4 flex gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-red-400/80" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
-                <span className="h-3 w-3 rounded-full bg-green-400/80" />
-              </div>
-              <pre className="whitespace-pre-wrap leading-relaxed">
-                <span className="text-violet-400">const</span>{' '}
-                <span className="text-[#22d3ee]">dev</span>{' '}
-                <span className="text-slate-500">=</span>{' '}
-                <span className="text-slate-500">{'{'}</span>
-                {'\n  '}
-                <span className="text-[#818cf8]">name</span>
-                <span className="text-slate-500">:</span>{' '}
-                <span className="text-emerald-300">&apos;Viet Anh&apos;</span>
-                <span className="text-slate-500">,</span>
-                {'\n  '}
-                <span className="text-[#818cf8]">role</span>
-                <span className="text-slate-500">:</span>{' '}
-                <span className="text-emerald-300">&apos;Frontend&apos;</span>
-                <span className="text-slate-500">,</span>
-                {'\n  '}
-                <span className="text-[#818cf8]">stack</span>
-                <span className="text-slate-500">:</span>{' '}
-                <span className="text-slate-500">[</span>
-                <span className="text-emerald-300">&apos;React&apos;</span>
-                <span className="text-slate-500">,</span>{' '}
-                <span className="text-emerald-300">&apos;Next.js&apos;</span>
-                <span className="text-slate-500">,</span>{' '}
-                <span className="text-emerald-300">&apos;TS&apos;</span>
-                <span className="text-slate-500">],</span>
-                {'\n  '}
-                <span className="text-[#818cf8]">focus</span>
-                <span className="text-slate-500">:</span>{' '}
-                <span className="text-emerald-300">&apos;performance&apos;</span>
-                <span className="text-slate-500">,</span>
-                {'\n'}
-                <span className="text-slate-500">{'};'}</span>
-              </pre>
-            </div>
-          </div>
-        </div>
+        {/* The 3D energy core of the StoryWorld floats in this space. */}
+        <div className="hidden h-[440px] lg:block" aria-hidden="true" />
       </div>
 
       <a
         href="#about"
         aria-label={t.ui.scrollAria}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-subtle transition-colors hover:text-accent-soft"
+        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-subtle transition-colors hover:text-accent-soft"
       >
-        <ArrowDownIcon className="h-6 w-6 animate-bounce" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.3em]">
+          {scrollHint}
+        </span>
+        <ArrowDownIcon className="h-5 w-5 animate-bounce" />
       </a>
     </section>
   );
@@ -208,7 +162,7 @@ function SocialLink({
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
       aria-label={label}
-      className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-surface text-muted transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:text-ink"
+      className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-surface/80 text-muted backdrop-blur transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:text-ink"
     >
       {children}
     </a>

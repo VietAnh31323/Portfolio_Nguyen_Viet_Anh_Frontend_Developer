@@ -17,7 +17,7 @@ export default function Section({
   className = '',
 }: SectionProps) {
   return (
-    <section id={id} className={`scroll-mt-20 py-24 ${className}`}>
+    <section id={id} className={`scroll-mt-20 py-28 sm:py-36 ${className}`}>
       <div className="container-page">
         <Reveal>
           <p className="section-eyebrow">{eyebrow}</p>

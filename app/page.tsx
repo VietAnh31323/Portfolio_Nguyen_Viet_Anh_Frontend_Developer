@@ -1,4 +1,6 @@
 import ScrollProgress from '@/components/ScrollProgress';
+import StoryWorld from '@/components/story/StoryWorld';
+import StoryHUD from '@/components/story/StoryHUD';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -12,6 +14,8 @@ import Footer from '@/components/Footer';
 export default function Home() {
   return (
     <>
+      <StoryWorld />
+      <StoryHUD />
       <ScrollProgress />
       <Navbar />
       <main>

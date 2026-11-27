@@ -12,9 +12,9 @@
   --c-card: 22 22 31;
   --c-border: 38 38 51;
   --c-ink: 255 255 255;
-  --c-body: 203 213 225;
-  --c-muted: 148 163 184;
-  --c-subtle: 100 116 139;
+  --c-body: 222 228 238;
+  --c-muted: 178 190 208;
+  --c-subtle: 130 145 168;
   --c-accent: 99 102 241;
   --c-accent-soft: 129 140 248;
   --c-cyan: 34 211 238;
@@ -71,6 +71,35 @@ body {
   color: #fff;
 }
 
+/* ---- Readability over the 3D world ---- */
+.story-scrim-hero {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--c-bg) / 0.82) 0%,
+    rgb(var(--c-bg) / 0.6) 40%,
+    rgb(var(--c-bg) / 0) 68%
+  );
+}
+.story-scrim-content {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(var(--c-bg) / 0) 0%,
+      rgb(var(--c-bg) / 0.72) 20%,
+      rgb(var(--c-bg) / 0.72) 80%,
+      rgb(var(--c-bg) / 0) 100%
+    );
+}
+/* Soft halo behind text so it never sits directly on bright particles. */
+main {
+  text-shadow: 0 1px 14px rgb(var(--c-bg) / 0.9);
+}
+main .gradient-text,
+main .chip,
+main a[class*='bg-gradient'] {
+  text-shadow: none;
+}
+
 /* Thin custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
@@ -97,7 +126,7 @@ body {
   }
 
   .card-base {
-    @apply rounded-2xl border border-border bg-card/60 backdrop-blur-sm transition-all duration-300;
+    @apply rounded-2xl border border-border bg-card/80 backdrop-blur-xl transition-all duration-300;
   }
 
   .card-base:hover {
@@ -161,17 +190,21 @@ body {
   }
 }
 
-/* Reveal-on-scroll: start hidden, .is-visible (set by IntersectionObserver) animates in */
+/* Reveal-on-scroll: content "flies in" from depth to match the 3D camera flight. */
 .reveal {
   opacity: 0;
-  transform: translateY(28px) scale(0.985);
-  filter: blur(2px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out, filter 0.7s ease-out;
+  transform: perspective(1200px) translate3d(0, 48px, -180px) rotateX(12deg);
+  transform-origin: 50% 100%;
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform, filter;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
   filter: blur(0);
 }
 

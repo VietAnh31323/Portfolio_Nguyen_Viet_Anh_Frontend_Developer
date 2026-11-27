@@ -3,6 +3,7 @@
 import Section from './Section';
 import Reveal from './Reveal';
 import CountUp from './CountUp';
+import TiltCard from './TiltCard';
 import { CodeIcon } from './Icons';
 import { useLanguage } from './LanguageProvider';
 
@@ -43,18 +44,17 @@ export default function About() {
         <Reveal delay={120}>
           <div className="grid gap-4">
             {t.profile.highlights.map((h) => (
-              <div
-                key={h.label}
-                className="card-base flex items-center gap-4 p-5 hover:border-accent/40"
-              >
-                <CountUp
-                  value={h.value}
-                  className="gradient-text min-w-[3.5rem] text-3xl font-extrabold tabular-nums"
-                />
-                <span className="text-sm leading-snug text-muted">
-                  {h.label}
-                </span>
-              </div>
+              <TiltCard key={h.label} maxTilt={5}>
+                <div className="card-base flex items-center gap-4 p-5 hover:border-accent/40">
+                  <CountUp
+                    value={h.value}
+                    className="gradient-text min-w-[3.5rem] text-3xl font-extrabold tabular-nums"
+                  />
+                  <span className="text-sm leading-snug text-muted">
+                    {h.label}
+                  </span>
+                </div>
+              </TiltCard>
             ))}
           </div>
         </Reveal>

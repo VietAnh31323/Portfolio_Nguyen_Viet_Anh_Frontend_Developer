@@ -2,6 +2,7 @@
 
 import Section from './Section';
 import Reveal from './Reveal';
+import TiltCard from './TiltCard';
 import { SparkleIcon } from './Icons';
 import { useLanguage } from './LanguageProvider';
 
@@ -17,7 +18,8 @@ export default function Skills() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {t.skillGroups.map((group, i) => (
           <Reveal key={group.title} delay={i * 70}>
-            <div className="card-base h-full p-6 hover:border-accent/40">
+            <TiltCard className="h-full" maxTilt={6}>
+              <div className="card-base h-full p-6 hover:border-accent/40">
               <div className="mb-4 flex items-center gap-2.5">
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent/10 text-accent-soft">
                   <SparkleIcon className="h-4 w-4" />
@@ -35,6 +37,7 @@ export default function Skills() {
                 ))}
               </div>
             </div>
+            </TiltCard>
           </Reveal>
         ))}
       </div>

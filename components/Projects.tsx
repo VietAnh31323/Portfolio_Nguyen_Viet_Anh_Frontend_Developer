@@ -2,6 +2,7 @@
 
 import Section from './Section';
 import Reveal from './Reveal';
+import TiltCard from './TiltCard';
 import { ArrowUpRightIcon, StarIcon, FigmaLogo } from './Icons';
 import { useLanguage } from './LanguageProvider';
 
@@ -23,7 +24,8 @@ export default function Projects() {
             as="article"
             className={project.highlight ? 'md:col-span-2' : ''}
           >
-            <div className="group card-base flex h-full flex-col p-6 hover:-translate-y-1 hover:border-accent/40">
+            <TiltCard className="h-full" maxTilt={project.highlight ? 3.5 : 6}>
+              <div className="group card-base flex h-full flex-col p-6 hover:border-accent/40">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   {project.highlight && (
@@ -73,7 +75,8 @@ export default function Projects() {
                   <ArrowUpRightIcon className="h-4 w-4" />
                 </a>
               )}
-            </div>
+              </div>
+            </TiltCard>
           </Reveal>
         ))}
       </div>
@@ -92,12 +95,13 @@ export default function Projects() {
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {t.designs.map((design, i) => (
           <Reveal key={design.name} delay={i * 70} as="article">
-            <a
-              href={design.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group card-base flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:border-accent/40"
-            >
+            <TiltCard className="h-full" maxTilt={6}>
+              <a
+                href={design.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group card-base flex h-full flex-col p-6 transition-all hover:border-accent/40"
+              >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-border bg-surface">
@@ -131,7 +135,8 @@ export default function Projects() {
                 {t.ui.openFigma}
                 <ArrowUpRightIcon className="h-4 w-4" />
               </span>
-            </a>
+              </a>
+            </TiltCard>
           </Reveal>
         ))}
       </div>
